@@ -1,4 +1,4 @@
-/* Kwasi Media Gaming — small enhancements only. The page works without JS. */
+/* Kwasi Media Gaming: small enhancements only. The page works without JS. */
 (() => {
   const header = document.querySelector('[data-header]');
   const toggle = document.querySelector('[data-nav-toggle]');

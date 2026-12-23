@@ -1,10 +1,10 @@
 # kwasimedia.github.io
 
-The front door for **Kwasi Media Gaming** — one page, three doors:
+The front door for **Kwasi Media Gaming**: one page, three doors:
 
-- [House of Ishmael](https://kwasimedia.github.io/house-of-ishmael/) — first-person folk horror
-- [Shinobi Ball](https://kwasimedia.github.io/shinobi_ball/) — 3v3 ninja basketball
-- [Skeletal City](https://kwasimedia.github.io/skeletal-city/) — neon gothic action-platformer
+- [House of Ishmael](https://kwasimedia.github.io/house-of-ishmael/): first-person folk horror
+- [Shinobi Ball](https://kwasimedia.github.io/shinobi_ball/): 3v3 ninja basketball
+- [Skeletal City](https://kwasimedia.github.io/skeletal-city/): neon gothic action-platformer
 
 **Live:** <https://kwasimedia.github.io/>
 
@@ -16,15 +16,15 @@ A single static page. No framework, no build step, no trackers.
 |---|---|
 | `index.html` | All page content, links and structured data |
 | `styles.css` | Layout, type, colour and responsive rules |
-| `main.js` | Mobile menu, scroll-spy navigation and reveal effects (optional — page works without JS) |
+| `main.js` | Mobile menu, scroll-spy navigation and reveal effects (optional; the page works without JS) |
 | `assets/img/` | Art pulled from the three game sites (list below) |
 | `assets/fonts/` | Self-hosted OFL fonts, with licences |
 
 ### Art sources
 
-- `house-of-ishmael-*.webp` — from [house-of-ishmael](https://github.com/kwasimedia/house-of-ishmael), `assets/images/`
-- `shinobi-ball-*.webp` — from [shinobi_ball](https://github.com/kwasimedia/shinobi_ball), `cover.jpg` and `art/`
-- `skeletal-city-*.webp` — from [skeletal-city](https://github.com/kwasimedia/skeletal-city), `site/public/images/`
+- `house-of-ishmael-*.webp` from [house-of-ishmael](https://github.com/kwasimedia/house-of-ishmael), `assets/images/`
+- `shinobi-ball-*.webp` from [shinobi_ball](https://github.com/kwasimedia/shinobi_ball), `cover.jpg` and `art/`
+- `skeletal-city-*.webp` from [skeletal-city](https://github.com/kwasimedia/skeletal-city), `site/public/images/`
 
 The images were converted to WebP for the web. Original art is unchanged otherwise.
 
