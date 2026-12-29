@@ -1,6 +1,6 @@
 /* ==========================================================================
    Kwasi Media Gaming: game index
-   One studio, three doors. Hand-written, self-hosted, no build step.
+   One studio, two doors. Hand-written, self-hosted, no build step.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -553,7 +553,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   Hero + the three doors
+   Hero + the two doors
    -------------------------------------------------------------------------- */
 
 .hero {
@@ -623,7 +623,7 @@ button {
 
 .doors {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(10px, 1.3vw, 18px);
   margin-top: clamp(1.7rem, 3vw, 2.7rem);
 }
@@ -649,16 +649,8 @@ button {
   animation-delay: 85ms;
 }
 
-.door:nth-child(3) {
-  animation-delay: 170ms;
-}
-
 .door--house {
   --door-accent: var(--amber);
-}
-
-.door--shinobi {
-  --door-accent: #ff624c;
 }
 
 .door--skeletal {
@@ -677,10 +669,6 @@ button {
 
 .door--house > img {
   object-position: 57% 48%;
-}
-
-.door--shinobi > img {
-  object-position: 65% 38%;
 }
 
 .door--skeletal > img {
@@ -829,7 +817,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   The three features
+   The two features
    -------------------------------------------------------------------------- */
 
 .feature {
@@ -855,21 +843,6 @@ button {
     radial-gradient(900px 650px at 89% 40%, rgba(233, 179, 92, 0.085), transparent 63%),
     radial-gradient(800px 550px at 0% 100%, rgba(92, 130, 148, 0.08), transparent 66%),
     #090d12;
-}
-
-.feature--shinobi {
-  --f-bg: #f2e5d1;
-  --f-text: #201712;
-  --f-muted: rgba(32, 23, 18, 0.7);
-  --f-faint: rgba(32, 23, 18, 0.57);
-  --f-line: rgba(32, 23, 18, 0.2);
-  --f-accent: #d93d29;
-  --f-on-accent: #fff6e8;
-  --f-shadow: rgba(61, 35, 20, 0.24);
-  background:
-    radial-gradient(900px 600px at 13% 36%, rgba(217, 61, 41, 0.15), transparent 61%),
-    radial-gradient(700px 450px at 95% 5%, rgba(246, 193, 107, 0.24), transparent 67%),
-    #f2e5d1;
 }
 
 .feature--skeletal {
@@ -986,10 +959,6 @@ button {
   text-transform: none;
 }
 
-.feature--shinobi .feature__title {
-  color: #1c1410;
-}
-
 .feature--skeletal .feature__title {
   text-shadow:
     0.038em 0.038em 0 rgba(255, 75, 197, 0.76),
@@ -1026,10 +995,6 @@ button {
 .feature--house .feature__pitch em {
   font-style: italic;
   font-weight: 400;
-}
-
-.feature--shinobi .feature__pitch em {
-  color: #ce3927;
 }
 
 .feature__desc {
@@ -1079,10 +1044,6 @@ button {
   font-weight: 800;
   line-height: 0.8;
   letter-spacing: 0.015em;
-}
-
-.feature--shinobi .facts dd {
-  color: #1b130f;
 }
 
 .feature__note {
