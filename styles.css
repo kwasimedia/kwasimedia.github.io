@@ -1,6 +1,6 @@
 /* ==========================================================================
    Kwasi Media Gaming: game index
-   One studio, two doors. Hand-written, self-hosted, no build step.
+   One studio, two games. Hand-written, self-hosted, no build step.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -228,6 +228,15 @@ button {
   margin-inline: auto;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .skip-link {
   position: fixed;
   top: 10px;
@@ -269,11 +278,6 @@ button {
   width: 28px;
   height: 1px;
   background: currentColor;
-}
-
-.eyebrow__sep {
-  color: var(--muted);
-  margin-inline: 0.12em;
 }
 
 /* --------------------------------------------------------------------------
@@ -553,270 +557,6 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   Hero + the two doors
-   -------------------------------------------------------------------------- */
-
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  padding: clamp(34px, 4.6vw, 66px) 0 clamp(52px, 6.5vw, 88px);
-}
-
-.hero__wash {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(820px 540px at 88% -12%, rgba(241, 75, 50, 0.19), transparent 66%),
-    radial-gradient(760px 600px at 2% 96%, rgba(233, 179, 92, 0.07), transparent 66%),
-    linear-gradient(180deg, #090807 0%, #0b0908 100%);
-}
-
-.hero__intro {
-  position: relative;
-  z-index: 1;
-}
-
-.hero__headline {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.4fr);
-  align-items: end;
-  gap: clamp(1.6rem, 4vw, 4rem);
-}
-
-.hero h1 {
-  margin: 0;
-  color: var(--paper);
-  font-family: var(--display);
-  font-size: clamp(4.1rem, 8.7vw, 8.6rem);
-  font-style: italic;
-  font-weight: 900;
-  line-height: 0.78;
-  letter-spacing: 0.004em;
-  text-transform: uppercase;
-  text-shadow: 0.026em 0.026em 0 rgba(241, 75, 50, 0.15);
-}
-
-.hero h1 span,
-.hero h1 em {
-  display: block;
-}
-
-.hero h1 em {
-  padding-left: 0.42em;
-  color: var(--red);
-  font-style: italic;
-  text-shadow: 0.035em 0.035em 0 rgba(9, 8, 7, 0.9);
-}
-
-.hero__blurb {
-  max-width: 34ch;
-  margin: 0 0 0.35rem auto;
-  padding-left: 1.15rem;
-  border-left: 1px solid var(--line);
-  color: var(--muted);
-  font-size: clamp(0.95rem, 1.15vw, 1.06rem);
-  line-height: 1.66;
-}
-
-.doors {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 1.3vw, 18px);
-  margin-top: clamp(1.7rem, 3vw, 2.7rem);
-}
-
-.door {
-  --door-accent: #e9b35c;
-  position: relative;
-  display: block;
-  height: clamp(380px, 55svh, 560px);
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: #111;
-  color: var(--paper);
-  text-decoration: none;
-  isolation: isolate;
-  animation: door-in 950ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
-  transition:
-    border-color 240ms ease,
-    box-shadow 300ms ease;
-}
-
-.door:nth-child(2) {
-  animation-delay: 85ms;
-}
-
-.door--house {
-  --door-accent: var(--amber);
-}
-
-.door--skeletal {
-  --door-accent: var(--cyan);
-}
-
-.door > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(0.92) brightness(0.9);
-  transition:
-    transform 1000ms cubic-bezier(0.2, 0.65, 0.3, 1),
-    filter 500ms ease;
-}
-
-.door--house > img {
-  object-position: 57% 48%;
-}
-
-.door--skeletal > img {
-  object-position: 59% 50%;
-}
-
-.door__shade {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(180deg, rgba(6, 5, 7, 0.5) 0%, rgba(6, 5, 7, 0.04) 24%, rgba(6, 5, 7, 0.08) 46%, rgba(6, 5, 7, 0.86) 82%, rgba(6, 5, 7, 0.98) 100%),
-    linear-gradient(90deg, rgba(6, 5, 7, 0.38), transparent 48%);
-  transition: opacity 400ms ease;
-}
-
-.door::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 3;
-  width: 0;
-  height: 2px;
-  background: var(--door-accent);
-  transition: width 480ms cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-.door__top,
-.door__bottom {
-  position: absolute;
-  right: clamp(1rem, 1.65vw, 1.45rem);
-  left: clamp(1rem, 1.65vw, 1.45rem);
-  z-index: 2;
-}
-
-.door__top {
-  top: clamp(0.9rem, 1.65vw, 1.35rem);
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.8rem;
-  font-family: var(--mono);
-  font-size: clamp(0.5rem, 0.68vw, 0.6rem);
-  font-weight: 500;
-  letter-spacing: 0.055em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
-.door__num {
-  color: var(--door-accent);
-  font-size: 1.25em;
-  font-weight: 700;
-}
-
-.door__kind {
-  color: rgba(242, 235, 221, 0.78);
-  text-align: right;
-}
-
-.door__kind i {
-  color: var(--door-accent);
-  font-style: normal;
-}
-
-.door__bottom {
-  bottom: clamp(1rem, 1.75vw, 1.55rem);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.door__tag {
-  margin-bottom: 0.36rem;
-  color: rgba(242, 235, 221, 0.73);
-  font-family: var(--mono);
-  font-size: clamp(0.5rem, 0.68vw, 0.6rem);
-  letter-spacing: 0.025em;
-  line-height: 1.55;
-  text-transform: uppercase;
-}
-
-.door__title {
-  color: var(--paper);
-  font-family: var(--display);
-  font-size: clamp(2.1rem, 3.35vw, 3.65rem);
-  font-style: italic;
-  font-weight: 900;
-  letter-spacing: 0.005em;
-  line-height: 0.84;
-  text-transform: uppercase;
-  text-shadow: 0 3px 26px rgba(0, 0, 0, 0.42);
-}
-
-.door--house .door__title {
-  font-family: var(--serif-sc);
-  font-style: normal;
-  font-weight: 400;
-  font-size: clamp(2rem, 2.9vw, 3.1rem);
-  letter-spacing: 0.015em;
-  line-height: 0.95;
-  text-transform: none;
-}
-
-.door__enter {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: 0.75rem;
-  color: var(--door-accent);
-  font-family: var(--mono);
-  font-size: clamp(0.52rem, 0.72vw, 0.63rem);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
-.door__enter .icon {
-  width: 0.9em;
-  height: 0.9em;
-  transition: transform 260ms ease;
-}
-
-.door:hover {
-  border-color: var(--door-accent);
-  box-shadow: 0 26px 65px rgba(0, 0, 0, 0.43);
-}
-
-.door:hover::before {
-  width: 100%;
-}
-
-.door:hover > img {
-  filter: saturate(1.02) brightness(1);
-  transform: scale(1.045);
-}
-
-.door:hover .door__enter .icon {
-  transform: translateY(3px);
-}
-
-.door:focus-visible {
-  outline-offset: -4px;
-}
-
-/* --------------------------------------------------------------------------
    The two features
    -------------------------------------------------------------------------- */
 
@@ -839,6 +579,8 @@ button {
 }
 
 .feature--house {
+  padding-top: clamp(28px, 3vw, 46px);
+  border-top: 0;
   background:
     radial-gradient(900px 650px at 89% 40%, rgba(233, 179, 92, 0.085), transparent 63%),
     radial-gradient(800px 550px at 0% 100%, rgba(92, 130, 148, 0.08), transparent 66%),
@@ -920,6 +662,10 @@ button {
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   align-items: center;
   gap: clamp(2.2rem, 5.2vw, 5.8rem);
+}
+
+.feature__grid--flip {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
 }
 
 .feature__grid--flip .feature__copy {
@@ -1347,17 +1093,6 @@ button {
   transition-delay: var(--d, 0ms);
 }
 
-@keyframes door-in {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @keyframes seal-spin {
   to {
     transform: rotate(360deg);
@@ -1375,10 +1110,6 @@ button {
 
   .site-nav > a:not(.btn) {
     font-size: 0.59rem;
-  }
-
-  .hero__headline {
-    grid-template-columns: minmax(0, 1.48fr) minmax(240px, 0.52fr);
   }
 
   .feature__grid {
@@ -1464,21 +1195,6 @@ button {
     transform: translateY(-3.25px) rotate(-45deg);
   }
 
-  .hero__headline {
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
-  }
-
-  .hero h1 {
-    font-size: clamp(4.1rem, 13vw, 7.8rem);
-  }
-
-  .hero__blurb {
-    max-width: 54ch;
-    margin: 0;
-    padding-left: 1rem;
-  }
-
   .feature__grid,
   .feature__grid--flip {
     grid-template-columns: 1fr;
@@ -1519,41 +1235,6 @@ button {
 }
 
 @media (max-width: 700px) {
-  .hero {
-    padding-top: 28px;
-  }
-
-  .hero h1 {
-    font-size: clamp(3.65rem, 17.1vw, 6.2rem);
-    line-height: 0.8;
-  }
-
-  .hero h1 em {
-    padding-left: 0.18em;
-  }
-
-  .doors {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin-top: 1.75rem;
-  }
-
-  .door {
-    height: clamp(360px, 92vw, 480px);
-  }
-
-  .door--skeletal > img {
-    object-position: 57% 50%;
-  }
-
-  .door__title {
-    font-size: clamp(2.6rem, 12vw, 4.1rem);
-  }
-
-  .door--house .door__title {
-    font-size: clamp(2.35rem, 10.5vw, 3.5rem);
-  }
-
   .feature {
     padding-block: 56px 58px;
   }
@@ -1626,10 +1307,6 @@ button {
   .eyebrow {
     font-size: 0.53rem;
     letter-spacing: 0.045em;
-  }
-
-  .hero__blurb {
-    font-size: 0.95rem;
   }
 
   .facts > div + div {

@@ -1,6 +1,6 @@
 # kwasimedia.github.io
 
-The front door for **Kwasi Media Gaming**: one page, two doors:
+The front door for **Kwasi Media Gaming**: one page, two games:
 
 - [House of Ishmael](https://kwasimedia.github.io/house-of-ishmael/): first-person folk horror
 - [Skeletal City](https://kwasimedia.github.io/skeletal-city/): neon gothic action-platformer
@@ -41,7 +41,7 @@ Push to `main` and the root URL updates.
 
 ### Adding a third game
 
-1. Copy `index.html`'s hero door block and add a new door + feature article.
+1. Copy a `feature` article in `index.html` and update its text, art and links.
 2. Add the game's art to `assets/img/`.
 3. Add the section link to the header (`data-nav-link`) and footer.
 4. Update the `ItemList` JSON-LD in `<head>`, and trim the visible numbering if needed.
